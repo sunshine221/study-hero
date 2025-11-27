@@ -1,0 +1,49 @@
+.container {}
+.btn {
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid #e5e6eb;
+  background-color: #ffffff;
+  color: #1d2129;
+}
+.btn.primary {
+  background-color: #FFA500;
+  color: #ffffff;
+}
+.option {
+  display: block;
+  text-align: left;
+}
+.option.selected {
+  border-color: #FFA500;
+  background-color: #FFFACD;
+}
+.option.correct {
+  border-color: #27c346;
+  background-color: #e8f5e9;
+  color: #0f2a1a;
+}
+.option.incorrect {
+  border-color: #f53f3f;
+  background-color: #fff1f0;
+  color: #4c1a1a;
+}
+.option[disabled] {
+  opacity: 0.8;
+}
+.progress {
+  width: 100%;
+  height: 14rpx;
+  background-color: #f2f3f5;
+  border-radius: 8rpx;
+}
+.progress-inner {
+  height: 100%;
+  background-color: #FFA500;
+  border-radius: 8rpx;
+}
+.feedback {
+  margin-top: 16rpx;
+}
+.feedback .correct { color: #27c346; }
+.feedback .incorrect { color: #f53f3f; }

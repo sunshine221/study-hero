@@ -1,0 +1,85 @@
+<view class="container">
+  <!-- 结果概览 -->
+  <view class="result-card">
+    <view class="result-header">
+      <view class="trophy">🏆</view>
+      <view class="score-title">本次得分</view>
+      <view class="score-value">{{score}}</view>
+      <view class="score-total">/ {{totalScore}}</view>
+    </view>
+    
+    <view class="result-stats">
+      <view class="stat-item">
+        <view class="stat-value">{{correctCount}}</view>
+        <view class="stat-label">答对题数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{accuracy}}%</view>
+        <view class="stat-label">正确率</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{totalQuestions}}</view>
+        <view class="stat-label">总题数</view>
+      </view>
+    </view>
+
+    <!-- 星级评分与文字评价 -->
+    <view class="rating">
+      <text wx:for="{{[1,2,3,4,5]}}" wx:key="*" class="star {{index + 1 <= stars ? 'active' : ''}}">★</text>
+      <text class="rating-text">{{ratingText}}</text>
+    </view>
+
+    <!-- 环形进度条 -->
+    <view class="progress-circle">
+      <progress 
+        type="circle" 
+        percent="{{accuracy}}" 
+        stroke-width="8" 
+        activeColor="#FFA500"
+        backgroundColor="#f0f0f0"
+        width="160"
+      />
+      <view class="progress-text">
+        <view class="progress-percent">{{accuracy}}%</view>
+        <view class="progress-label">正确率</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 知识点总结 -->
+  <view class="summary-card" wx:if="{{summary}}">
+    <view class="card-title">📚 知识点总结</view>
+    <view class="summary-content">{{summary}}</view>
+  </view>
+
+  <!-- 完整答题报告 -->
+  <view class="report-card" wx:if="{{report.length > 0}}">
+    <view class="card-title">📄 完整答题报告</view>
+    <view class="report-list">
+      <view class="report-item {{item.isCorrect ? 'correct' : 'incorrect'}}" wx:for="{{report}}" wx:key="orderIndex">
+        <view class="report-header">
+          <text class="question-number">{{item.orderIndex}}.</text>
+          <text class="question-text">{{item.questionText}}</text>
+          <text class="result-icon">{{item.isCorrect ? '✅' : '❌'}}</text>
+        </view>
+        <view class="report-answers">
+          <view class="user-answer">你的答案：{{item.userAnswer}}</view>
+          <view class="correct-answer">正确答案：{{item.correctAnswer}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="backToHome" hover-class="btn-hover">
+      返回首页
+    </button>
+    <button class="btn-secondary" bindtap="viewRecords" hover-class="btn-hover">
+      查看学习记录
+    </button>
+    <button class="btn-secondary" bindtap="shareResult" wx:if="{{score >= 80}}" hover-class="btn-hover">
+      分享成绩
+    </button>
+  </view>
+</view>

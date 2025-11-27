@@ -1,0 +1,9 @@
+<view style="margin:24rpx">
+  <block wx:for="{{list}}" wx:key="sessionId">
+    <view class="card" style="margin-bottom:16rpx">
+      <view style="font-weight:600">{{item.topic}}</view>
+      <view>得分：{{item.score}}</view>
+      <view>日期：{{item.endTime}}</view>
+    </view>
+  </block>
+</view>

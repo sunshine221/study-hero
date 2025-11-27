@@ -1,0 +1,100 @@
+.user-info .avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+}
+
+.user-info .nickname {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.stats-card .stats-grid {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 24rpx;
+}
+
+.stats-card .stat-item {
+  text-align: center;
+}
+
+.stats-card .stat-value {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #FFA500;
+  margin-bottom: 8rpx;
+}
+
+.stats-card .stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.topic-card .form-item {
+  margin-bottom: 32rpx;
+}
+
+.topic-card .label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.topic-card .input {
+  width: 100%;
+  height: 80rpx;
+  border: 2rpx solid #e8e8e8;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.topic-card .input:focus {
+  border-color: #FFA500;
+  box-shadow: 0 0 0 4rpx rgba(255, 165, 0, 0.4);
+}
+
+.slider-container {
+  padding: 0 20rpx;
+}
+
+.quick-start-card .quick-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.quick-start-card .topic-tag {
+  background: #E6F7FF;
+  color: #FFA500;
+  padding: 16rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  border: 2rpx solid #FFA500;
+}
+
+.quick-start-card .topic-tag:active {
+  transform: scale(0.98);
+}
+
+.text-sm {
+  font-size: 24rpx;
+}
+
+.margin-left-md {
+  margin-left: 24rpx;
+}
+
+.margin-top-md {
+  margin-top: 24rpx;
+}
+
+.margin-top-lg {
+  margin-top: 32rpx;
+}

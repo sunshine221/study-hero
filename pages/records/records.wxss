@@ -1,0 +1,176 @@
+.stats-card,
+.topic-stats-card,
+.history-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+}
+
+.stats-grid {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.stats-grid .stat-item {
+  text-align: center;
+}
+
+.stats-grid .stat-value {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #FFA500;
+  margin-bottom: 8rpx;
+}
+
+.stats-grid .stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.topic-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.topic-stat-item {
+  padding: 24rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+}
+
+.topic-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.topic-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.topic-count {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.topic-progress {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.topic-progress progress {
+  flex: 1;
+}
+
+.topic-accuracy {
+  font-size: 24rpx;
+  color: #FFA500;
+  font-weight: 500;
+  min-width: 60rpx;
+  text-align: right;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.month-picker {
+  font-size: 28rpx;
+  color: #FFA500;
+  padding: 8rpx 16rpx;
+  background: #E6F7FF;
+  border-radius: 12rpx;
+  border: 2rpx solid #FFA500;
+}
+
+.history-list {
+  max-height: 600rpx;
+}
+
+.record-item {
+  padding: 24rpx;
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.record-topic {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.record-score {
+  font-size: 32rpx;
+  color: #FFA500;
+  font-weight: 600;
+}
+
+.record-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.record-stats {
+  display: flex;
+  gap: 24rpx;
+}
+
+.stat-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-progress {
+  margin-top: 16rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 32rpx;
+}

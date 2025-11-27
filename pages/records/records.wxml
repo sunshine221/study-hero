@@ -1,0 +1,84 @@
+<view class="container">
+  <!-- 统计概览 -->
+  <view class="stats-card">
+    <view class="card-title">📈 学习概览</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-value">{{totalQuizzes}}</view>
+        <view class="stat-label">总答题次数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{avgAccuracy}}%</view>
+        <view class="stat-label">平均正确率</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{totalTopics}}</view>
+        <view class="stat-label">学习主题数</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主题分类统计 -->
+  <view class="topic-stats-card" wx:if="{{topicStats.length > 0}}">
+    <view class="card-title">📚 主题掌握情况</view>
+    <view class="topic-stats-list">
+      <view class="topic-stat-item" wx:for="{{topicStats}}" wx:key="topic">
+        <view class="topic-info">
+          <view class="topic-name">{{item.topic}}</view>
+          <view class="topic-count">{{item.count}}次</view>
+        </view>
+        <view class="topic-progress">
+          <progress 
+            percent="{{item.accuracy}}" 
+            stroke-width="6" 
+            activeColor="#FFA500"
+            backgroundColor="#f0f0f0"
+          />
+          <view class="topic-accuracy">{{item.accuracy}}%</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="history-card">
+    <view class="card-header">
+      <view class="card-title">📝 学习记录</view>
+      <picker mode="date" fields="month" value="{{selectedMonth}}" bindchange="onMonthChange">
+        <view class="month-picker">
+          {{selectedMonth}} 📅
+        </view>
+      </picker>
+    </view>
+    
+    <scroll-view scroll-y class="history-list" wx:if="{{records.length > 0}}">
+      <view class="record-item" wx:for="{{records}}" wx:key="sessionId">
+        <view class="record-header">
+          <view class="record-topic">{{item.topic}}</view>
+          <view class="record-score">{{item.score}}分</view>
+        </view>
+        <view class="record-info">
+          <view class="record-stats">
+            <text class="stat-text">{{item.correctAnswers}}/{{item.totalQuestions}}题</text>
+            <text class="stat-text">{{item.accuracy}}%正确率</text>
+          </view>
+          <view class="record-time">{{item.formattedTime}}</view>
+        </view>
+        <view class="record-progress">
+          <progress 
+            percent="{{item.accuracy}}" 
+            stroke-width="4" 
+            activeColor="#FFA500"
+            backgroundColor="#f0f0f0"
+          />
+        </view>
+      </view>
+    </scroll-view>
+    
+    <view class="empty" wx:else>
+      <view class="empty-icon">📚</view>
+      <view class="empty-text">暂无学习记录</view>
+      <button class="btn-primary margin-top-lg" bindtap="backToHome" hover-class="btn-hover">开始学习</button>
+    </view>
+  </view>
+</view>

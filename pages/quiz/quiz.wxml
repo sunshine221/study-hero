@@ -1,0 +1,85 @@
+<view class="container">
+  <!-- 进度条 -->
+  <view class="progress-container">
+    <view class="progress-info">
+      <text>🧠 第 {{currentQuestionIndex + 1}} 题 / 共 {{totalQuestions}} 题</text>
+      <text class="score">得分: {{score}}</text>
+    </view>
+    <progress 
+      percent="{{progressPercent}}" 
+      stroke-width="8" 
+      activeColor="#FFA500"
+      backgroundColor="#e8e8e8"
+    />
+  </view>
+
+  <!-- 题目卡片 -->
+  <view class="question-card" wx:if="{{currentQuestion}}">
+    <view class="question-header">
+      <view class="question-number">第 {{currentQuestionIndex + 1}} 题</view>
+      <view class="question-score">{{currentQuestion.score}} 分</view>
+    </view>
+    
+    <view class="question-content">
+      <text class="question-text">{{currentQuestion.questionText}}</text>
+      <image 
+        wx:if="{{currentQuestion.image}}" 
+        class="question-image" 
+        src="{{currentQuestion.image}}" 
+        mode="aspectFit"
+      />
+    </view>
+
+    <!-- 判题反馈 -->
+    <view wx:if="{{showResult}}" class="result-feedback {{feedbackType}}">
+      <text class="feedback-icon">{{feedbackType === 'correct' ? '✅' : '❌'}}</text>
+      <text class="feedback-text">{{feedbackType === 'correct' ? '回答正确' : '回答错误'}}</text>
+    </view>
+
+    <!-- 选项 -->
+    <view class="options-container">
+      <view 
+        class="option-item {{selectedAnswer === option.key ? 'selected' : ''}} {{showResult && option.key === currentQuestion.correctAnswer ? 'correct' : ''}} {{showResult && selectedAnswer === option.key && selectedAnswer !== currentQuestion.correctAnswer ? 'incorrect' : ''}}"
+        wx:for="{{currentQuestion.options}}"
+        wx:key="key"
+        data-option="{{option}}"
+        bindtap="selectOption"
+      >
+        <view class="option-key">{{option.key}}</view>
+        <view class="option-text">{{option.text}}</view>
+        <view class="option-icon" wx:if="{{showResult}}">
+          <text wx:if="{{option.key === currentQuestion.correctAnswer}}">✅</text>
+          <text wx:elif="{{selectedAnswer === option.key && selectedAnswer !== currentQuestion.correctAnswer}}">❌</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 答案解析 -->
+    <view class="explanation" wx:if="{{showResult && currentQuestion.explanation}}">
+      <view class="explanation-title">💡 答案解析</view>
+      <view class="explanation-content">{{currentQuestion.explanation}}</view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button 
+      wx:if="{{!showResult}}" 
+      class="btn-primary {{!selectedAnswer ? 'disabled' : ''}}"
+      bindtap="submitAnswer"
+      hover-class="btn-hover"
+      disabled="{{!selectedAnswer}}"
+    >
+      提交答案
+    </button>
+    
+    <button 
+      wx:if="{{showResult}}" 
+      class="btn-primary"
+      bindtap="nextQuestion"
+      hover-class="btn-hover"
+    >
+      {{isLastQuestion ? '查看结果' : '下一题'}}
+    </button>
+  </view>
+</view>

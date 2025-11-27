@@ -1,0 +1,15 @@
+<view class="card" style="margin:24rpx">
+  <view style="font-size:40rpx;font-weight:700">得分：{{score}}</view>
+  <view style="margin-top:12rpx">正确题数：{{correctCount}}</view>
+  <view style="margin-top:12rpx">用时：{{duration}}</view>
+  <view style="margin-top:24rpx">总结：{{summary}}</view>
+  <view style="margin-top:24rpx;font-weight:600">错题回顾</view>
+  <block wx:for="{{wrongList}}" wx:key="id">
+    <view style="margin-top:12rpx" class="card">
+      <view>{{item.questionText}}</view>
+      <view class="text-red">你的答案：{{item.userAnswer}}</view>
+      <view class="text-green">正确答案：{{item.correctAnswer}}</view>
+    </view>
+  </block>
+  <button class="btn" style="margin-top:24rpx" bindtap="onBackHome" hover-class="btn-hover">返回首页</button>
+</view>
